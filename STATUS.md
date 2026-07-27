@@ -2,7 +2,7 @@
 
 > Updated after every PR merge. One-stop snapshot for session start.
 > Strategy: `STRATEGY.md` | Architecture: `ARCHITECTURE.md` | Sprint queue: `ACTIVE-SPRINT.md`
-> Last updated: 2026-07-23
+> Last updated: 2026-07-27
 
 ---
 
@@ -12,7 +12,7 @@ Post-beta initiatives produced substantial jurisdiction, parcel, exit-engine, an
 
 ---
 
-## Current Session (2026-07-23) — Decision support, parcel gates, and framework security
+## Current Session (2026-07-27) — Decision support, framework security, and mutation trace coverage
 
 | Work | Result |
 |---|---|
@@ -63,6 +63,7 @@ Post-beta initiatives produced substantial jurisdiction, parcel, exit-engine, an
 | Foreclosure creation trace coverage | Foreclosure lead, active, and research-handoff creation now record `DEAL_CREATED` atomically with the deal. The catalog declares the dedicated Foreclosure save and reset-cleanup journey; hosted execution remains blocked by #289. |
 | Land creation trace coverage | Land creation now records `DEAL_CREATED` atomically with the deal. The event contains only deal identity; property, economic, and note fields remain outside audit metadata. |
 | Wholesale creation trace coverage | Wholesale creation now records `DEAL_CREATED` atomically with the deal. The event contains only deal identity; property, contract, buyer, and note fields remain outside audit metadata. |
+| Buy & Hold creation trace coverage (#528) | Buy & Hold property/deal creation now records `DEAL_CREATED` in the same transaction. The event contains only deal identity; APN, address, purchase/rent economics, tenant/manager data, and notes remain outside audit metadata. Its exact browser journey stays blocked on the authorized #289 reset rehearsal. |
 | Verification boundary | Adapter/cache/profile/route tests cover the repaired contract. Hosted writes and authenticated browser mutations remain blocked by #289; official FEMA and public production checks are read-only. |
 
 ---
@@ -127,7 +128,7 @@ Run `gh pr list --state open` — this file does not mirror PR state.
 | Land Note buyer isolation and trace coverage | PR #483 requires a same-tenant BUYER contact when a Land Note references one, preventing cross-tenant contact attachment. Note creation is atomic with a request-correlated event containing only deal/note identity, never buyer PII or seller-finance terms. |
 | HIFLD electric retail territory baseline | PR #458 queries the official HIFLD retail-service-territory layer at the research point and records returned utility territory names/types or an explicit no-territory result with source provenance. This is preliminary map evidence only; it never asserts a service drop, capacity, cost, connection, utility approval, or buildability. |
 | Production dependency hardening | Issue #338 identified 11 production audit findings. PR #339 moves the Prisma CLI to build tooling and resolves PostCSS to 8.5.19; PR #340 replaces the vulnerable `react-simple-maps` D3 chain. The combined production-only audit reports zero findings. |
-| Dependency audit maintenance (#408, #497, #529) | `npm audit --omit=dev` is zero findings after pinning Sharp 0.35.3 and moving Next.js to the official 16.2.11 security patch. Compatible overrides resolve high-severity development-only `brace-expansion` and `fast-uri` findings. The full audit retains three moderate findings only through Prisma 7's `@prisma/dev` → `@hono/node-server` development-server chain; the project does not use `serveStatic`, and no compatible lockfile-only fix is available. |
+| Dependency audit maintenance (#408, #497, #529, #531) | `npm audit --omit=dev` remains at zero. The 2026-07-27 full audit now reports 9 high and 4 moderate development-only findings through ESLint/minimatch/brace-expansion and Prisma's local dev server; #531 tracks a compatible remediation because the dry run otherwise proposes a breaking ESLint 10 change or invalid `eslint-config-next` downgrade. |
 | Spreadsheet import containment | Issue #290 removes the vulnerable XLS/XLSX parser and retains only bounded CSV input. PR #349 aligns the file picker, formula-safe error exports, and declared-payload rejection; #350 adds tenant-safe request-correlated import audit evidence and route-level proof that oversized requests do not reach multipart parsing. |
 | Immutable jurisdiction evidence | Issue #314 archives the exact Jina Markdown reviewed by AI under non-overwriting SHA-256 R2 keys and records every retrieval, including unchanged content. New AI candidates and claims retain server-trusted snapshot provenance; legacy snapshot-less AI candidates fail closed. This is a transformed evidence representation, not mislabeled original county source bytes. Freshness and contradiction controls shipped in #316/#318; researched migration and coverage workflows remain in #296. |
 | Jurisdiction claim freshness and re-review | Issue #316 makes volatility a versioned question-catalog policy, schedules every new claim from its evidence retrieval time, and exposes current/review-due/stale state in investor and super-admin views. Reconfirmation requires a newer unchanged snapshot from the same source, exact-version concurrency, and an append-only copied-evidence decision. Existing unclassified claims fail closed as immediately stale; contradictions, researched migration, and coverage workflows remain in #296. |

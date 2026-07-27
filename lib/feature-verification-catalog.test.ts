@@ -6,21 +6,21 @@ describe('feature verification catalog', () => {
     const catalog = featureVerificationCatalog()
 
     expect(catalog.version).toBe(1)
-    expect(catalog.stories).toHaveLength(36)
-    expect(catalog.stories.find(story => story.id === 'investor-create-save-delete-deal')).toMatchObject({
+    expect(catalog.stories).toHaveLength(37)
+    expect(catalog.stories.find(story => story.id === 'investor-create-buy-hold-deal')).toMatchObject({
       mode: 'mutation',
       evidence: { responseHeader: 'x-request-id', auditAction: 'DEAL_CREATED' },
-      journey: { entryPoint: '/dashboard/deals/new?strategy=TAX_LIEN' },
+      journey: { entryPoint: '/dashboard/deals/new?strategy=BUY_HOLD' },
     })
   })
 
   it('reports honest execution and QA-blocking totals', () => {
     expect(summarizeFeatureVerificationCatalog()).toEqual({
-      total: 36,
+      total: 37,
       active: 1,
-      mutation: 34,
-      blocked: 35,
-      critical: 19,
+      mutation: 35,
+      blocked: 36,
+      critical: 20,
     })
   })
 })

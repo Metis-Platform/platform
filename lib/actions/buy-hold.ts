@@ -3,12 +3,13 @@
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { auth } from '@clerk/nextjs/server'
+import { headers } from 'next/headers'
 import { syncUserToDatabase } from '@/lib/sync-user'
 import { db } from '@/lib/db'
 import { generateBuyHoldEvents } from '@/lib/buy-hold-events'
 import { applyTenantWorkflowRules } from '@/lib/workflow-rules'
-import { emitAuditEvent } from '@/lib/audit'
 import { hasStrategy } from '@/lib/entitlements'
+import { requestIdFromHeaders } from '@/lib/request-correlation'
 
 export type BuyHoldFormState = {
   error?: string
@@ -67,46 +68,51 @@ export async function createBuyHold(
   const notes              = fd(formData, 'notes')
 
   const dealStatus = purchaseDate ? 'ACTIVE' : 'LEAD'
+  const requestId = requestIdFromHeaders(await headers())
 
   const jur = await db.jurisdiction.findUnique({ where: { id: jurisdictionId } })
   if (!jur) return { fieldErrors: { jurisdictionId: 'Jurisdiction not found' } }
 
-  const property = await db.property.create({
-    data: { tenantId: tenant.id, apn, address, jurisdictionId },
-  })
-
-  const deal = await db.deal.create({
-    data: {
-      tenantId: tenant.id,
-      propertyId: property.id,
-      strategyType: 'BUY_HOLD',
-      status: dealStatus,
-      purchasePrice,
-      purchaseDate,
-      notes,
-      buyHold: {
-        create: {
-          rentalStrategy,
-          targetMonthlyRent,
-          actualMonthlyRent,
-          securityDeposit,
-          leaseStartDate,
-          leaseEndDate,
-          tenantName,
-          tenantPhone,
-          tenantEmail,
-          propertyManagerName,
-          propertyManagerPhone,
-          propertyManagerEmail,
-          maintenanceReserve,
+  const deal = await db.$transaction(async tx => {
+    const property = await tx.property.create({
+      data: { tenantId: tenant.id, apn, address, jurisdictionId },
+    })
+    const created = await tx.deal.create({
+      data: {
+        tenantId: tenant.id,
+        propertyId: property.id,
+        strategyType: 'BUY_HOLD',
+        status: dealStatus,
+        purchasePrice,
+        purchaseDate,
+        notes,
+        buyHold: {
+          create: {
+            rentalStrategy,
+            targetMonthlyRent,
+            actualMonthlyRent,
+            securityDeposit,
+            leaseStartDate,
+            leaseEndDate,
+            tenantName,
+            tenantPhone,
+            tenantEmail,
+            propertyManagerName,
+            propertyManagerPhone,
+            propertyManagerEmail,
+            maintenanceReserve,
+          },
         },
       },
-    },
+    })
+    await tx.auditEvent.create({
+      data: { tenantId: tenant.id, userId, requestId, action: 'DEAL_CREATED', meta: { dealId: created.id } },
+    })
+    return created
   })
 
   await generateBuyHoldEvents(deal.id)
   await applyTenantWorkflowRules(tenant.id, deal.id)
-  await emitAuditEvent(tenant.id, 'DEAL_CREATED', { dealId: deal.id, strategy: 'BUY_HOLD' }, userId)
   redirect(`/dashboard/deals/${deal.id}`)
 }
 
