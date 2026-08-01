@@ -2,7 +2,7 @@
 
 > Updated after every PR merge. One-stop snapshot for session start.
 > Strategy: `STRATEGY.md` | Architecture: `ARCHITECTURE.md` | Sprint queue: `ACTIVE-SPRINT.md`
-> Last updated: 2026-07-27
+> Last updated: 2026-08-01
 
 ---
 
@@ -128,7 +128,7 @@ Run `gh pr list --state open` — this file does not mirror PR state.
 | Land Note buyer isolation and trace coverage | PR #483 requires a same-tenant BUYER contact when a Land Note references one, preventing cross-tenant contact attachment. Note creation is atomic with a request-correlated event containing only deal/note identity, never buyer PII or seller-finance terms. |
 | HIFLD electric retail territory baseline | PR #458 queries the official HIFLD retail-service-territory layer at the research point and records returned utility territory names/types or an explicit no-territory result with source provenance. This is preliminary map evidence only; it never asserts a service drop, capacity, cost, connection, utility approval, or buildability. |
 | Production dependency hardening | Issue #338 identified 11 production audit findings. PR #339 moves the Prisma CLI to build tooling and resolves PostCSS to 8.5.19; PR #340 replaces the vulnerable `react-simple-maps` D3 chain. The combined production-only audit reports zero findings. |
-| Dependency audit maintenance (#408, #497, #529, #531) | `npm audit --omit=dev` remains at zero. The 2026-07-27 full audit now reports 9 high and 4 moderate development-only findings through ESLint/minimatch/brace-expansion and Prisma's local dev server; #531 tracks a compatible remediation because the dry run otherwise proposes a breaking ESLint 10 change or invalid `eslint-config-next` downgrade. |
+| Dependency audit maintenance (#408, #497, #529, #531) | Full and production-only npm audits are clean. Prisma client, Neon adapter, and CLI align on 7.9.1; the ESLint/minimatch graph resolves to patched `brace-expansion` 1.1.18/5.0.9 releases recognized by GitHub advisory GHSA-mh99-v99m-4gvg, without an ESLint major change or runtime dependency expansion. |
 | Spreadsheet import containment | Issue #290 removes the vulnerable XLS/XLSX parser and retains only bounded CSV input. PR #349 aligns the file picker, formula-safe error exports, and declared-payload rejection; #350 adds tenant-safe request-correlated import audit evidence and route-level proof that oversized requests do not reach multipart parsing. |
 | Immutable jurisdiction evidence | Issue #314 archives the exact Jina Markdown reviewed by AI under non-overwriting SHA-256 R2 keys and records every retrieval, including unchanged content. New AI candidates and claims retain server-trusted snapshot provenance; legacy snapshot-less AI candidates fail closed. This is a transformed evidence representation, not mislabeled original county source bytes. Freshness and contradiction controls shipped in #316/#318; researched migration and coverage workflows remain in #296. |
 | Jurisdiction claim freshness and re-review | Issue #316 makes volatility a versioned question-catalog policy, schedules every new claim from its evidence retrieval time, and exposes current/review-due/stale state in investor and super-admin views. Reconfirmation requires a newer unchanged snapshot from the same source, exact-version concurrency, and an append-only copied-evidence decision. Existing unclassified claims fail closed as immediately stale; contradictions, researched migration, and coverage workflows remain in #296. |
@@ -223,9 +223,9 @@ Run `gh pr list --state open` — this file does not mirror PR state.
 
 ## Next Up
 
-1. Finish the founding Volusia acceptance evidence: authoritative frontage/depth, governing zoning scope, and the county/title/permitting nonconforming-lot determination remain unresolved.
-2. Continue demand-driven national and county parcel-source coverage; Orange and Palm Beach now have official assessor baselines, while unsupported Florida counties still remain explicit gaps.
-3. Reduce #512's individually tracked server-action verification debt, then execute the catalog only after owner-authorized isolated QA provisioning.
+1. Continue demand-driven national and county coverage under #296, using the product's evidence-derived coverage queue rather than guessed geography.
+2. Finish the founding Volusia acceptance evidence under #291: authoritative frontage/depth, governing zoning scope, and the county/title/permitting nonconforming-lot determination remain unresolved and require owner-authorized evidence gathering.
+3. Provision owner-authorized isolated QA under #289, then execute the already-declared mutation catalog and trace correlation without destructive tests against shared integration data.
 
 ---
 

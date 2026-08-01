@@ -30,8 +30,8 @@
     "@aws-sdk/s3-request-presigner": "^3.1057.0",
     "@clerk/nextjs": "^7.4.2",
     "@neondatabase/serverless": "^1.1.0",
-    "@prisma/adapter-neon": "^7.8.0",
-    "@prisma/client": "^7.8.0",
+    "@prisma/adapter-neon": "^7.9.1",
+    "@prisma/client": "^7.9.1",
     "d3-geo": "^3.1.1",
     "next": "16.2.11",
     "react": "19.2.4",
@@ -45,7 +45,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
-    "prisma": "^7.8.0",
+    "prisma": "^7.9.1",
     "@tailwindcss/postcss": "^4",
     "@types/d3-geo": "^3.1.0",
     "@types/node": "^24",
@@ -67,10 +67,10 @@
     "sharp": "0.35.3",
     "fast-uri": "3.1.4",
     "minimatch@3.1.5": {
-      "brace-expansion": "1.1.16"
+      "brace-expansion": "1.1.18"
     },
     "minimatch@10.2.5": {
-      "brace-expansion": "5.0.7"
+      "brace-expansion": "5.0.9"
     }
   },
   "prisma": {
