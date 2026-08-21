@@ -2,7 +2,7 @@
 
 > Updated after every PR merge. One-stop snapshot for session start.
 > Strategy: `STRATEGY.md` | Architecture: `ARCHITECTURE.md` | Sprint queue: `ACTIVE-SPRINT.md`
-> Last updated: 2026-08-14
+> Last updated: 2026-08-21
 
 ---
 
@@ -12,7 +12,7 @@ Post-beta initiatives produced substantial jurisdiction, parcel, exit-engine, an
 
 ---
 
-## Current Session (2026-08-14) — Decision support, dependency security, and mutation trace coverage
+## Current Session (2026-08-21) — Decision support, dependency security, and mutation trace coverage
 
 | Work | Result |
 |---|---|
@@ -43,7 +43,7 @@ Post-beta initiatives produced substantial jurisdiction, parcel, exit-engine, an
 | Admin email audit privacy (#490) | Merged: super-admin email audit events retain only safe delivery totals and target scope. Submitted subject and body never enter audit metadata; broadcast and tenant-targeted route coverage prove the boundary. |
 | Wholesale buyer outreach (#492) | Merged: a linked Buyer contact’s five most recent CRM activities are shown read-only on its Wholesale deal with a direct CRM handoff. The declared browser inspection journey remains explicitly pending the authenticated QA-fixture prerequisite. |
 | FEMA county declaration context (#494) | Merged: preliminary research retrieves a short, exact-FIPS OpenFEMA declaration summary nationwide with source provenance and explicit county-level limitations. |
-| Dependency audit maintenance (#497, #531, #534) | Compatible overrides now resolve newly disclosed PostCSS, nanoid, js-yaml, and fast-uri advisories without a framework/toolchain major or new runtime dependency. Full and production-only audits are clean. |
+| Dependency audit maintenance (#497, #531, #534, #536) | Compatible overrides now resolve newly disclosed PostCSS, nanoid, js-yaml, fast-uri, and Prisma configuration `deepmerge-ts` advisories without a framework/toolchain major or new runtime dependency. Full and production-only audits are clean. |
 | Clark County NV discovery candidates (#500) | Merged: exact official Assessor, Recorder, GIS, Planning, and Building leads are available for Clark County; planning/building remain explicitly limited to unincorporated county area pending jurisdiction resolution. |
 | Evidence-based coverage tiers (#502) | Merged — PR #503: the coverage dashboard derives Tier B only from a complete current, unblocked, verified critical-claim bundle with a verified authority and reports demand-weighted readiness. |
 | Canonical county acceptance (#504) | Merged — PR #505: an append-only, super-admin-only acceptance record stores the exact contract version, case reference, immutable evidence link, outcome, reviewer/time, and nonsensitive summary. Only a current passed record layered on live Tier B evidence derives Tier A; replacements, failures, and old contracts cannot. |
@@ -128,7 +128,7 @@ Run `gh pr list --state open` — this file does not mirror PR state.
 | Land Note buyer isolation and trace coverage | PR #483 requires a same-tenant BUYER contact when a Land Note references one, preventing cross-tenant contact attachment. Note creation is atomic with a request-correlated event containing only deal/note identity, never buyer PII or seller-finance terms. |
 | HIFLD electric retail territory baseline | PR #458 queries the official HIFLD retail-service-territory layer at the research point and records returned utility territory names/types or an explicit no-territory result with source provenance. This is preliminary map evidence only; it never asserts a service drop, capacity, cost, connection, utility approval, or buildability. |
 | Production dependency hardening | Issue #338 identified 11 production audit findings. PR #339 moves the Prisma CLI to build tooling and resolves PostCSS to 8.5.19; PR #340 replaces the vulnerable `react-simple-maps` D3 chain. The combined production-only audit reports zero findings. |
-| Dependency audit maintenance (#408, #497, #529, #531, #534) | Full and production-only npm audits are clean. Prisma aligns on 7.9.1; patched overrides resolve `postcss` 8.5.26, `nanoid` 3.3.18, `js-yaml` 4.3.1, `fast-uri` 3.1.5, and the existing `brace-expansion` 1.1.18/5.0.9 paths without a framework/toolchain major or runtime dependency expansion. |
+| Dependency audit maintenance (#408, #497, #529, #531, #534, #536) | Full and production-only npm audits are clean. Prisma aligns on 7.9.1; patched overrides resolve `postcss` 8.5.26, `nanoid` 3.3.18, `js-yaml` 4.3.1, `fast-uri` 3.1.5, `brace-expansion` 1.1.18/5.0.9, and the Prisma configuration path's `deepmerge-ts` 8.0.2 without a framework/toolchain major or runtime dependency expansion. |
 | Spreadsheet import containment | Issue #290 removes the vulnerable XLS/XLSX parser and retains only bounded CSV input. PR #349 aligns the file picker, formula-safe error exports, and declared-payload rejection; #350 adds tenant-safe request-correlated import audit evidence and route-level proof that oversized requests do not reach multipart parsing. |
 | Immutable jurisdiction evidence | Issue #314 archives the exact Jina Markdown reviewed by AI under non-overwriting SHA-256 R2 keys and records every retrieval, including unchanged content. New AI candidates and claims retain server-trusted snapshot provenance; legacy snapshot-less AI candidates fail closed. This is a transformed evidence representation, not mislabeled original county source bytes. Freshness and contradiction controls shipped in #316/#318; researched migration and coverage workflows remain in #296. |
 | Jurisdiction claim freshness and re-review | Issue #316 makes volatility a versioned question-catalog policy, schedules every new claim from its evidence retrieval time, and exposes current/review-due/stale state in investor and super-admin views. Reconfirmation requires a newer unchanged snapshot from the same source, exact-version concurrency, and an append-only copied-evidence decision. Existing unclassified claims fail closed as immediately stale; contradictions, researched migration, and coverage workflows remain in #296. |
